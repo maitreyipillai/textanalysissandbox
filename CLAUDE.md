@@ -1,1 +1,43 @@
+# AI Policy Content Analysis: interactive coding trial (Paper 2)
 
+## Project
+Systematic content analysis of national AI strategy documents. Each text unit is
+scored independently on all six themes, 0-3 ordinal.
+
+| Key | Theme |
+| :--- | :--- |
+| T1_surveillance | State Surveillance & Domestic Control |
+| T2_executive | Executive Power, Emergency Bypass & Deregulation |
+| T3_infocontrol | Information Integrity, Narrative Control & Censorship |
+| T4_civilrights | Civil Rights, Privacy & Judicial Guardrails |
+| T5_economic | Economic Baseline, Compute Infrastructure & Industrial Policy |
+| T6_geopolitical | International Competitiveness, Export Controls & Strategic Rivalry |
+
+## Files in this repo
+- Codebook (authoritative): codebook/codebook_detailed.md (v2.0.1)
+- Coding instructions for this repo: prompts/coder_interactive.md
+- Scoring procedure: prompts/coder_v1.md (follow its procedure; ignore its API plumbing)
+- Output schema reference: prompts/output_schema.json
+- Calibration benchmarks: data/benchmarks/gold_standard_v2_30_benchmarks.json
+- Units to code: data/units/{doc_id}.jsonl. Manifest: data/corpus_manifest.csv
+- Output: data/coded_interactive/{doc_id}.psv
+
+## Rules
+1. The 0-3 scale measures how coercive the described mechanism is, not whether it
+   is in force. Legal force goes in binding_status.
+2. No document-class ceiling. Every 3 must pass the Score-3 Evidence Test
+   (instrument + addressee + consequence, each quoted). Two of three caps the
+   theme at 2 and flags the unit.
+3. Rhetoric is 1, not 0. Themes do not compete.
+4. Human Target Constraint: T1 is observation of people (including municipal
+   camera networks and safe-city centres, whatever the framing); T5 is telemetry
+   of things.
+5. Never assign primary/secondary themes. They are derived downstream.
+6. Native language in, English out. Never pre-translate source text.
+
+## Interactive sessions
+- Do not call the Anthropic API or use an API key. You are the coder.
+- Follow prompts/coder_interactive.md for input and output format.
+- All output is a first pass (scoring_route = interactive_session), not
+  reproducible, and must be superseded by an API run before anything is reported.
+- Never edit the codebook, benchmarks, units, or existing outputs.
