@@ -8,6 +8,7 @@ To resume a document, read its CSV and skip any unit_seq already present.
 | doc_id | units in file | unit_seq done | total units | status |
 | :--- | :--- | :--- | :--- | :--- |
 | NZ1 | 23 | 1-23 | 23 | complete |
+| ICL3 | 8 | 1-8 | 8 | complete |
 
 Notes: NZ1 unit_seq 1 (imprint/ISBN page) coded as front/back matter (all zeros).
 All rows are a non-reproducible first pass and must be superseded by an API run before reporting.
