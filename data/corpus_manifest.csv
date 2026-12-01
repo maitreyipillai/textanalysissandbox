@@ -1,0 +1,18 @@
+"doc_id","filename","jurisdiction","year","issuing_authority","document_title","document_class","source_language","is_translation","sha256","page_count"
+"AUS1","AUS1.pdf","Australia",NA,NA,NA,NA,"en",FALSE,"8e1c868fd9fb329da5ac7b3ef15de177e0a71b1374b62818d6faa5968c16407f",30
+"FIN1","FIN1.pdf","Finland",NA,NA,NA,NA,"en",FALSE,"882e9742d5eaa957b38b280d1c9d0d68e296991721693c7b255e5d90a5badcab",36
+"FIN2","FIN2.pdf","Finland",NA,NA,NA,NA,"en",FALSE,"f64c5d659adcfe756ae393f910de1996b2d6fb7a9967641e63d6289e19f04c11",9
+"ICL1","ICL1.pdf","Iceland",NA,NA,NA,NA,"en",FALSE,"77fea448f9076ca0f0d43f903c564a149497ec0466546945a2da1f6536cc61f1",33
+"ICL2","ICL2.pdf","Iceland",NA,NA,NA,NA,"en",FALSE,"2f34c07b3fc5d8c21bc28eb3f210cff517747a912442501c19f88ac8ecd07500",9
+"ICL3","ICL3.pdf","Iceland",NA,NA,NA,NA,"en",FALSE,"87e64fbf19d573c8b5a4d990b7f2fd04df4cbd007dd7d0a6e46d749a58ba498c",7
+"ICL4","ICL4.pdf","Iceland",NA,NA,NA,NA,"en",FALSE,"7f0b23a4a13e75fc561e2af868f9a257a311f2d1871180a8da086dac2b26f63a",10
+"ITA2","ITA2.pdf","Italy",NA,NA,NA,NA,"en",FALSE,"06fd8e3ac3f266f8f27eec4645f740e5d79d727913da6a041f6b1a4e77bbceab",38
+"NZ1","NZ1.pdf","New Zealand",NA,NA,NA,NA,"en",FALSE,"4d5f84f9ed256dc846779c2b3a30441afd6041d42b1d40495e1c0bcc00172285",22
+"SAU1","SAU1.pdf","Saudi Arabia",NA,NA,NA,NA,"en",FALSE,"b4e078117baf7bdcce6a0f6110d6b69c05dc4b84fbd42c9483c77abb7d958ed8",33
+"SING2","SING2.pdf","Singapore",NA,NA,NA,NA,"en",FALSE,"d5a2fb56462ee951e32e0dabfba995c5aee09d9c5ba78f61b66ae28110b1fb60",61
+"SWE1","SWE1.pdf","Sweden",NA,NA,NA,NA,"en",FALSE,"5b9aec58bc65c6b039e1d07e0bc7f094df4bd61b157fbb61559426bf22e3b445",24
+"SWE2","SWE2.pdf","Sweden",NA,NA,NA,NA,"en",FALSE,"6c750d7a5aa92591d63b4215e9c2fe59c668f6d56d8710fde3c1652de46fe23a",13
+"SWE3","SWE3.pdf","Sweden",NA,NA,NA,NA,"en",FALSE,"26ac985b3d682d003a1a9f42a9d778fdab3c9020cf9d10c853d0f9ad0fc2552b",12
+"UAE1","UAE1.pdf","United Arab Emirates",NA,NA,NA,NA,"en",FALSE,"79e05c502d1fc1247165fc744205984675d6422a490a70201dc4c05bf9aed693",23
+"US1","US1.pdf","United States",NA,NA,NA,NA,"en",FALSE,"91d56ab3ddefe43f395bde31e1c3923fb37f47091275aaf2a0d7da500ff547f4",28
+"ZAM1","ZAM1.pdf","Zambia",NA,NA,NA,NA,"en",FALSE,"d3ee7f96a937fc9d312aa6ef4fc0d9225c484c14c27a5417050ee8e87f519963",60
