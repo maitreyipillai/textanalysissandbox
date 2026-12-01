@@ -26,4 +26,7 @@ To resume a document, read its CSV and skip any unit_seq already present.
 | ITA2 | 57 | 1-57 | 57 | complete |
 
 Notes: NZ1 unit_seq 1 (imprint/ISBN page) coded as front/back matter (all zeros).
+Front/back matter also zeroed: FIN1 1-4 (title/ISBN page and EN/FI/SV description sheets), FIN1 31-32 (steering group and expert name lists); UAE1 1-2 (ministerial foreword, excluded under codebook §6.2); AUS1 1-2 (copyright, licence, ISBN, disclaimer), AUS1 48 (reference list).
+Calibration: US1 4, 5, 19, 20, 33 and SING2 37, 40, 43 overlap gold-standard benchmarks and were scored consistently with them.
+Low confidence (1): SWE2 2-6 and UAE1 9-10 (column-scrambled extraction); UAE1 8 (driver facial recognition, T1/T5 boundary); ITA2 55 (urban camera video dataset, T1/T5 boundary).
 All rows are a non-reproducible first pass and must be superseded by an API run before reporting.
