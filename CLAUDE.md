@@ -20,14 +20,14 @@ scored independently on all six themes, 0-3 ordinal.
 - Output schema reference: prompts/output_schema.json
 - Calibration benchmarks: data/benchmarks/gold_standard_v2_30_benchmarks.json
 - Units to code: data/units/{doc_id}.jsonl. Manifest: data/corpus_manifest.csv
-- Output: data/coded_interactive/{doc_id}.psv
+- Output: data/coded_interactive/{doc_id}.csv (header and format in prompts/coder_interactive.md)
 
 ## Rules
 1. The 0-3 scale measures how coercive the described mechanism is, not whether it
-   is in force. Legal force goes in binding_status.
+   is in force. Do not code legal force or binding status.
 2. No document-class ceiling. Every 3 must pass the Score-3 Evidence Test
-   (instrument + addressee + consequence, each quoted). Two of three caps the
-   theme at 2 and flags the unit.
+   (instrument + addressee + consequence, each quoted in notes). If only two of
+   the three are present, score the theme 2, not 3. Do not output flags.
 3. Rhetoric is 1, not 0. Themes do not compete.
 4. Human Target Constraint: T1 is observation of people (including municipal
    camera networks and safe-city centres, whatever the framing); T5 is telemetry
@@ -41,3 +41,7 @@ scored independently on all six themes, 0-3 ordinal.
 - All output is a first pass (scoring_route = interactive_session), not
   reproducible, and must be superseded by an API run before anything is reported.
 - Never edit the codebook, benchmarks, units, or existing outputs.
+- Units that are front or back matter (ISBN, publication details, acknowledgements,
+  contents) get all zeros, confidence 3, and notes "front/back matter".
+- After each batch, update data/coded_interactive/README.md with the units done
+  per document, so a new session can resume.
