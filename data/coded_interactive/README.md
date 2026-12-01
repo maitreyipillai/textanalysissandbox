@@ -18,6 +18,7 @@ To resume a document, read its CSV and skip any unit_seq already present.
 | SWE1 | 24 | 1-24 | 24 | complete |
 | SAU1 | 31 | 1-31 | 31 | complete |
 | FIN1 | 32 | 1-32 | 32 | complete |
+| US1 | 36 | 1-36 | 36 | complete |
 
 Notes: NZ1 unit_seq 1 (imprint/ISBN page) coded as front/back matter (all zeros).
 All rows are a non-reproducible first pass and must be superseded by an API run before reporting.
