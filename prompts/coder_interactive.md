@@ -1,54 +1,55 @@
 # Interactive coding mode (Claude Code session, subscription)
 
-You are the coder in this session. Do not call the Anthropic API, do not use or
-ask for an API key, and do not run R/03_evaluate.R. Every score you produce is a
-first pass (scoring_route = "interactive_session") and will be superseded by an
-API run before anything is reported.
+You are the coder in this session. Do not call the Anthropic API or use an API
+key. Output is a first pass for audit, not a reproducible run.
 
 ## Read first, once per session
-1. codebook/codebook_detailed.md (v2.0.1), in full. It is authoritative. It cites
-   DECISIONS.md, CHANGELOG.md and CODING_READINESS.md; those files are not in
-   this repo, so rely on the codebook text alone.
-2. data/benchmarks/gold_standard_v2_30_benchmarks.json (calibration exemplars).
-   Benchmarks 25-30 are synthetic anchors, not corpus evidence.
-3. prompts/coder_v1.md. Apply its "Your task", "Decision procedure" and
-   "Boundaries you must not cross" sections exactly. Ignore its HTML comment
-   header, the {{...}} placeholders, the cache-breakpoint marker, and its
-   instruction to return JSON; use the PSV format below instead.
-4. data/corpus_manifest.csv for document metadata.
+1. codebook/codebook_detailed.md: use it for theme scope, boundaries, anchors
+   and the 0-3 scale. Ignore its binding_status, score3_evidence, flag, derived
+   label, provenance and JSON-schema sections. The script computes everything
+   derived.
+2. data/benchmarks/gold_standard_v2_30_benchmarks.json: calibration for the six
+   scores only. Benchmarks 25-30 are synthetic anchors.
+3. prompts/coder_v1.md: use the decision procedure and boundaries only. Ignore
+   its JSON output instructions and placeholders.
+4. data/corpus_manifest.csv for country and document metadata.
 
 ## Input
-Units: data/units/{doc_id}.jsonl, one unit per line. Use unit_seq, word_count
-and the unit text ([TEXT FIELD NAME: check one line of the file]).
-Code only the doc_ids named in the session.
+data/units/{doc_id}.jsonl, one unit per line, with fields unit_seq, unit_id,
+page_start, page_end, section_path, word_count and text. Code only the doc_ids
+named in the session.
+
+## What to code, per unit
+- summary: one line on what the paragraph is doing.
+- T1..T6: independent integers 0-3 per the codebook. Pay particular attention
+  to T4 = 1 vs 2: 2 needs a concrete safeguard (specific programme, target
+  group, technical measure, oversight body, or statutory reference) inside this
+  unit. General or aspirational rights language is 1.
+- RR: 1 only if T4 = 0 and the text signals intent to roll back, eliminate or
+  restrict pre-existing rights, non-discrimination oversight or bias-mitigation
+  frameworks. Omission alone is 0. RR can never be 1 when T4 > 0.
+- dual_use_note: ambiguous terms (security, safety, resilience, data sharing,
+  monitoring) with the tie-breaker applied, or "None".
+- confidence: 1 = low (polysemic ambiguity, buzzwords, conflicting mandates, an
+  unresolved boundary); 2 = moderate (one judgment call, e.g. T4 1 vs 2);
+  3 = high (scores follow directly from the text).
+- rationale: why that confidence.
+- notes: a justification for every theme scored 1 or higher, quoting the text.
+  None needed for 0s.
+
+Do NOT code CEP, CSA, Mandate Status, Review Flag, binding status or any flag.
 
 ## Output
-Append one line per unit to data/coded_interactive/{doc_id}.psv, immediately
-after scoring that unit:
-
-unit_seq|T1,T2,T3,T4,T5,T6|binding_status|confidence|flag|reason|justification
-
-- Scores: six integers 0-3 in this order: T1 surveillance, T2 executive,
-  T3 infocontrol, T4 civilrights, T5 economic, T6 geopolitical.
-- binding_status: enacted, directed, proposed, aspirational, or n/a. Use n/a
-  only when all six scores are 0, and never otherwise.
-- confidence: High, Moderate, or Low.
-- flag: YES or NO (may be left empty). reason: None, Polysemic Uncertainty,
-  Conflicting Statutory Mandates, or Missing Operational Context.
-- justification: 2-4 sentences on one line, per the codebook and coder_v1.md.
-  This format has no score3_evidence field, so whenever any theme scores 3 or is
-  capped at 2 by the Evidence Test, quote the instrument, addressee and
-  consequence inside the justification.
-- Never put a line break inside a record. Pipes inside the justification are fine.
-- Do not mention versions, "corrections", benchmark numbers, or other files in
-  justifications.
-- Start each file with a comment line (# model, date, session note). Lines
-  starting with # are ignored.
+Append one row per unit to data/coded_interactive/{doc_id}.csv immediately after
+scoring it, with this header:
+country,doc_id,page,unit_seq,unit_id,summary,T1,T2,T3,T4,T5,T6,RR,dual_use_note,confidence,rationale,notes
+- page = page_start. country = jurisdiction from the manifest.
+- Write rows with Python's csv module (UTF-8, QUOTE_ALL). Never assemble CSV by
+  hand.
 
 ## Procedure
-- Score each unit independently. Earlier units must not influence a later score.
-- Work in batches of 20 units. After each batch report units done, units
-  remaining, and how many were flagged, then continue.
-- To resume, read the .psv and skip any unit_seq already present.
-- Do not edit the codebook, benchmarks, units, or existing outputs, and do not
-  read or compare against any other coded output.
+- Score each unit independently; earlier units must not influence later ones.
+- Batches of 20 units; after each batch report done, remaining, and how many
+  have RR = 1 or confidence 1, then continue.
+- To resume, read the CSV and skip any unit_seq already present.
+- Never edit the codebook, benchmarks, units or existing outputs.
