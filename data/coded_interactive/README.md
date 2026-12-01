@@ -1,1 +1,13 @@
 Interactive first-pass outputs (.psv) are written here, one file per document.
+
+## Progress (interactive first pass; scoring_route = interactive_session)
+
+Output format is CSV per prompts/coder_interactive.md (`{doc_id}.csv`, QUOTE_ALL, UTF-8).
+To resume a document, read its CSV and skip any unit_seq already present.
+
+| doc_id | units in file | unit_seq done | total units | status |
+| :--- | :--- | :--- | :--- | :--- |
+| NZ1 | 23 | 1-23 | 23 | complete |
+
+Notes: NZ1 unit_seq 1 (imprint/ISBN page) coded as front/back matter (all zeros).
+All rows are a non-reproducible first pass and must be superseded by an API run before reporting.
