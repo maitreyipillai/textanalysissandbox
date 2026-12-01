@@ -11,6 +11,7 @@ To resume a document, read its CSV and skip any unit_seq already present.
 | ICL3 | 8 | 1-8 | 8 | complete |
 | ICL2 | 9 | 1-9 | 9 | complete |
 | ICL4 | 9 | 1-9 | 9 | complete |
+| FIN2 | 11 | 1-11 | 11 | complete |
 
 Notes: NZ1 unit_seq 1 (imprint/ISBN page) coded as front/back matter (all zeros).
 All rows are a non-reproducible first pass and must be superseded by an API run before reporting.
