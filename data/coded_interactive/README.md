@@ -23,6 +23,7 @@ To resume a document, read its CSV and skip any unit_seq already present.
 | SING2 | 45 | 1-45 | 45 | complete |
 | AUS1 | 48 | 1-48 | 48 | complete |
 | ZAM1 | 48 | 1-48 | 48 | complete |
+| ITA2 | 57 | 1-57 | 57 | complete |
 
 Notes: NZ1 unit_seq 1 (imprint/ISBN page) coded as front/back matter (all zeros).
 All rows are a non-reproducible first pass and must be superseded by an API run before reporting.
