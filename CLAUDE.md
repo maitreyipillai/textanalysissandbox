@@ -42,10 +42,10 @@ scored independently on all six themes, 0-3 ordinal.
 6. Native language in, English out. Never pre-translate source text.
 7. Do not code ICL2, ICL3, ICL4 or FIN2 (OECD database pages, not strategies).
 8. AI Verify (Singapore) and similar voluntary testing frameworks:
-   [your decision: score T4 = 2 if the unit names a specific testing framework
+   score T4 = 2 if the unit names a specific testing framework
    or toolkit attached to the capability being expanded; score T4 = 1 if it
    only mentions the framework in general terms].
-9. Rollback flag (RR): [your decision: only when T4 = 0, or also when T4 > 0].
+9. Rollback flag (RR): only when T4 = 0, or also when T4 > 0].
    Definition: the unit names an existing protection, states an intent to
    repeal, eliminate, weaken or exempt it, and attributes the action to the
    government.
