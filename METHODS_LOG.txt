@@ -6,15 +6,18 @@ versions only, downloaded as PDFs from the issuing government or the link in
 the database. Saved in data/raw_policies/. First pass: 38 PDFs.
 
 2. Text extraction (01_extract.R)
-pdftools extracts text page by page. Output used by the next step.
+Script taken from the original repo; no changes were made. pdftools extracts
+text page by page. Output used by the next step.
 
 3. Segmentation (02_segment.R)
-Text is split into units of roughly 100 to 350 words, keeping the section
-heading and page. One file per document: data/units/{doc_id}.jsonl.
-doc_id is the PDF file name without extension and any trailing "(n)".
-A manifest (data/corpus_manifest.csv) lists doc_id, country and
-is_translation (FALSE for all). Checks with stopifnot confirm every PDF has a
-manifest row and every row has units.
+Script taken from the original repo; no changes were made. Text is split into
+units of roughly 100 to 350 words, keeping the section heading and page. One
+file per document: data/units/{doc_id}.jsonl. doc_id is the PDF file name
+without extension and any trailing "(n)". The manifest
+(data/corpus_manifest.csv) lists doc_id, country and is_translation (FALSE for
+all). The manifest builder and its checks (stopifnot: every PDF has a manifest
+row and every row has units) were written for this pilot with Claude in the
+claude.ai chat, as was the language check.
 
 4. Cleaning
 - Language check removed non-English documents: BENIN1, BENIN2, CHILE1,
@@ -34,7 +37,50 @@ page, unit_seq, unit_id, summary, T1-T6, RR, dual_use_note, confidence,
 rationale, notes. Forewords and front/back matter are scored all zeros with
 the note "front/back matter". Batches were merged by pull request.
 
+5a. AI tools and environment
+- Coding tool: Claude Code on the web (claude.ai/code), used in a web browser.
+  The desktop app and the command-line version were NOT used.
+- Account: Claude Pro subscription. No API key was used.
+- Model used for coding: Claude Opus 5.5 (claude-opus-5-5), selected in the
+  Claude Code on the web session. [confirm in each session's settings]
+- Model used for drafting scripts, prompts and paper text: Claude Sonnet 5.5
+  (claude-sonnet-5-5), in the claude.ai chat. [confirm]
+- Repository: private GitHub repo (maitreyipillai/textanalysissandbox) with
+  the Claude GitHub App installed. Each session ran in the cloud, wrote its
+  coded CSVs to a branch (claude/...), and the branch was merged into main by
+  pull request.
+- Sessions were interactive: coding was done in batches, and I checked outputs
+  (a verification reply on NZ1, then a full batch report) before merging.
+- Coding dates: [start date] to [end date].
+- Settings: defaults. No temperature or other parameters were set.
+- Everything outside the coding sessions (extraction, segmentation, derived
+  measures, event study, figures) was run by me in R (RStudio, on a Mac) in
+  /Users/maitreyipillai/Desktop/aipolicies_trial.
+- Scripts reused from the original repo, with no changes: 01_extract.R,
+  02_segment.R [and any others: list them]. The manifest builder, language
+  check, event study and figure code were written new for this pilot.
+- Other AI assistance: scripts for the manifest, language check, event study
+  and figures were drafted with Claude in the claude.ai chat, and I ran and
+  checked them. The chat was also used to help draft and revise paper text.
+
+5b. Prompts used
+Instruction files (read by every coding session): CLAUDE.md and
+prompts/coder_interactive.md (full texts are in the repo).
+
+Pilot prompt (document NZ1, 23 units):
+"Follow CLAUDE.md and prompts/coder_interactive.md. Code only
+data/units/NZ1.jsonl (all 23 units) in batches of 20, then the remaining 3.
+[paste the rest of the prompt exactly as sent]"
+
+Batch prompt (16 documents, in this order): ICL3, ICL2, ICL4, FIN2, SWE3,
+SWE2, ICL1, SWE1, SAU1, FIN1, US1, UAE1, SING2, AUS1, ZAM1, ITA2.
+"[paste the full batch prompt exactly as sent]"
+
+Repo audit prompt (read-only, used before handoff): [paste if used]
+
 6. Measures (R/derive_measures.R)
+[State here whether this script came from the original repo or was made in
+the trial repo.]
 Outputs: output/coded_paragraphs_derived.csv, output/document_measures.csv,
 output/review_queue.csv.
 - Capability expansion: T1, T3 or T5 >= 1 (T2 and T6 excluded).
@@ -79,3 +125,6 @@ Fig 2: stacked bars of constrained, cheap talk and silent shares.
 - No human validation sample yet.
 - Pilot coded interactively, so it is not fully reproducible. The full run
   should record model, version, date and settings.
+- Model names and coding dates in 5a, the origin of derive_measures.R in
+  step 6, and the full prompt texts in 5b must be confirmed before this log
+  is final.
