@@ -1,0 +1,81 @@
+NATIONAL AI STRATEGY CODING: STEPS TAKEN (PILOT)
+
+1. Source
+National AI strategies listed on the OECD.AI Policy Observatory. English
+versions only, downloaded as PDFs from the issuing government or the link in
+the database. Saved in data/raw_policies/. First pass: 38 PDFs.
+
+2. Text extraction (01_extract.R)
+pdftools extracts text page by page. Output used by the next step.
+
+3. Segmentation (02_segment.R)
+Text is split into units of roughly 100 to 350 words, keeping the section
+heading and page. One file per document: data/units/{doc_id}.jsonl.
+doc_id is the PDF file name without extension and any trailing "(n)".
+A manifest (data/corpus_manifest.csv) lists doc_id, country and
+is_translation (FALSE for all). Checks with stopifnot confirm every PDF has a
+manifest row and every row has units.
+
+4. Cleaning
+- Language check removed non-English documents: BENIN1, BENIN2, CHILE1,
+  MAURITIUS1, HUN1.
+- Very large documents (more than 60 units) were moved to
+  data/units_held_back/ so each coding batch fits in one usage window.
+- 17 documents were kept for the pilot; 16 held back.
+
+5. Coding
+Claude Code (web, private GitHub repo) coded each unit, following CLAUDE.md
+and prompts/coder_interactive.md. Six themes, 0 to 3:
+T1 state surveillance, T2 executive power, T3 information control,
+T4 civil rights, T5 economic baseline and infrastructure,
+T6 international competition.
+Output: data/coded_interactive/{doc_id}.csv with fields country, doc_id,
+page, unit_seq, unit_id, summary, T1-T6, RR, dual_use_note, confidence,
+rationale, notes. Forewords and front/back matter are scored all zeros with
+the note "front/back matter". Batches were merged by pull request.
+
+6. Measures (R/derive_measures.R)
+Outputs: output/coded_paragraphs_derived.csv, output/document_measures.csv,
+output/review_queue.csv.
+- Capability expansion: T1, T3 or T5 >= 1 (T2 and T6 excluded).
+- Concrete safeguard: T4 >= 2.
+- Unconstrained mandate: expansion with no safeguard.
+- Unconstrained mandate rate (main IV): unconstrained units divided by
+  capability-expanding units.
+- Silent share: unconstrained units with T4 = 0. Cheap talk share: T4 = 1.
+- Rights density: share of all units with T4 >= 1.
+- Standalone rights share, attachment share, symbolic gap (z-score of rights
+  density minus z-score of 1 minus the rate), rollback flag RR (T4 = 0 only).
+
+7. Pilot results (13 valid strategies, 11 countries, 439 units)
+Rate ranges 0.68 to 1.00 (median 0.95). Silent share of unconstrained units
+0.30 to 0.88. Rights density 0.09 to 0.75. No rollback flags.
+
+Exclusions: ICL2, ICL3, ICL4 and FIN2 are OECD.AI database pages, not national
+strategy documents. Their coded CSVs remain in data/coded_interactive/ but are
+EXCLUDED from all analysis. output/document_measures.csv and
+output/coded_paragraphs_derived.csv still contain rows for them. Before using
+any measure, drop these four doc_ids, for example:
+  dm <- dm[!dm$doc_id %in% c("ICL2", "ICL3", "ICL4", "FIN2"), ]
+The pilot sample is the 13 remaining strategies (11 countries, 439 units).
+The figures already exclude them.
+
+8. Outcomes (R/event_study.R)
+V-Dem via the vdemdata package. DVs: v2smgovshut, v2smgovsmmon,
+v2smgovsmcenprc (higher = fewer restrictions). Change from t-3 to t+3 around
+the adoption year. Moderator: v2x_jucon at t0. Adoption years used so far:
+AUS1 2021, FIN1 2020, ICL1 2021, ITA2 2021, SAU1 2020, UAE1 2018.
+
+9. Figures (R/make_figures.R)
+Fig 1: rights density against unconstrained mandate rate.
+Fig 2: stacked bars of constrained, cheap talk and silent shares.
+
+10. Open issues
+- Score-3 definition: codebook vs paper wording.
+- AI Verify T4 value.
+- Rollback rule when T4 > 0.
+- Front matter handling.
+- Adoption years for several strategies unverified.
+- No human validation sample yet.
+- Pilot coded interactively, so it is not fully reproducible. The full run
+  should record model, version, date and settings.
